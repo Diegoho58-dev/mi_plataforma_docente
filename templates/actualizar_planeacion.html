@@ -15,6 +15,13 @@
 {% if error %}<div class="data-alert alert-error" role="alert">{{ error }}</div>{% endif %}
 {% if message %}<div class="data-alert alert-success" role="status">{{ message }}</div>{% endif %}
 
+{% if closed %}
+<section class="panel closeout-panel">
+  <p class="eyebrow">PLANEACIÓN CERRADA</p>
+  <h2>La Semana {{ final_week_number }} fue la última</h2>
+  <p class="panel-help">No se crearán pestañas, bloques ni semanas nuevas. Los controles Generar propuesta con IA, Objetivo de aprendizaje y Articulación con el monitor quedaron deshabilitados para conservar el cierre. Puedes consultar el historial completo en Planeación y el resumen final en <a href="{{ url_for('consolidado') }}">Consolidado final</a>.</p>
+</section>
+{% endif %}
 <section class="panel planning-update-panel">
   <div class="panel-heading">
     <div>
