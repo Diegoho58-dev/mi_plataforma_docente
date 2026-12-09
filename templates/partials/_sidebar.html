@@ -90,6 +90,14 @@ y Ciencias Naturales</p>
     </a>
 
     <a
+      class="menu-item{% if request.endpoint == 'consolidado' %} active{% endif %}"
+      href="{{ url_for('consolidado') }}"
+    >
+      <span class="menu-icon">▦</span>
+      <span>Consolidado final</span>
+    </a>
+
+    <a
       class="menu-item{% if request.endpoint == 'asistencia' %} active{% endif %}"
       href="{{ url_for('asistencia') }}"
     >
@@ -113,3 +121,4 @@ y Ciencias Naturales</p>
     Cerrar sesión
   </a>
 </aside>
+
