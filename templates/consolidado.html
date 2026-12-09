@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Consolidado final | Panel Docente{% endblock %}
+{% block content %}
+<section class="welcome-section">
+  <p class="eyebrow">CIERRE ACADÉMICO</p>
+  <h1>Consolidado final por CLEI</h1>
+  <p class="subtitle">Resumen de estudiantes, asistencia, promedio académico y resultados de las tres evaluaciones. CLEI 1 de Alta permanece separado de CLEI 1 de Multigrado / Mediana.</p>
+</section>
+{% if data_error %}<div class="notice" role="alert">{{ data_error }}</div>{% endif %}
+<section class="panel integrated-help closeout-note"><strong>Semana final:</strong> se congeló la contabilización en la Semana {{ final_week_number }}. Este cuadro usa la misma consolidación de la pantalla Estudiantes y no crea información nueva.</section>
+<section class="consolidated-grid">
+  {% for item in summary %}
+  <article class="consolidated-card">
+    <div class="consolidated-card-heading"><div><p class="chart-kicker">CONSOLIDADO</p><h2>{{ item.label }}</h2></div><strong>{{ item.students }}</strong><small>estudiantes</small></div>
+    <div class="consolidated-metrics">
+      <div><span>Asistencia</span><strong>{% if item.attendance_rate is not none %}{{ '%.1f'|format(item.attendance_rate) }}%{% else %}—{% endif %}</strong><small>{{ item.present }} de {{ item.sessions }} registros</small></div>
+      <div><span>Promedio académico</span><strong>{% if item.academic_average is not none %}{{ '%.2f'|format(item.academic_average) }}/10{% else %}—{% endif %}</strong><small>Notas de materias</small></div>
+      <div><span>Prueba principal</span><strong>{% if item.evaluation_averages.questions is not none %}{{ '%.2f'|format(item.evaluation_averages.questions) }}/10{% else %}—{% endif %}</strong><small>Promedio del CLEI</small></div>
+      <div><span>Complementaria</span><strong>{% if item.evaluation_averages.grade_only is not none %}{{ '%.2f'|format(item.evaluation_averages.grade_only) }}/10{% else %}—{% endif %}</strong><small>Hoja 10</small></div>
+      <div><span>Autoevaluación</span><strong>{% if item.evaluation_averages.self_assessment is not none %}{{ '%.2f'|format(item.evaluation_averages.self_assessment) }}/10{% else %}—{% endif %}</strong><small>Hoja 9</small></div>
+      <div class="consolidated-final"><span>Resultado final</span><strong>{% if item.final_average is not none %}{{ '%.2f'|format(item.final_average) }}/10{% else %}Pendiente{% endif %}</strong><small>{{ item.promoted }} promovidos · {{ item.graduating }} graduandos · {{ item.pending }} pendientes</small></div>
+    </div>
+  </article>
+  {% else %}<div class="panel empty-state">No hay datos suficientes para mostrar el consolidado.</div>{% endfor %}
+</section>
+{% endblock %}
